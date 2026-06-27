@@ -1,2 +1,68 @@
-# causal_inference_project_focused_on_the_effect_of_quitting_smoking_on_weight_gain
-This notebook estimates the causal effect of quitting smoking on substantial weight gain using the NHEFS dataset
+# Causal Inference: Quitting Smoking and Substantial Weight Gain
+
+This project demonstrates an applied causal inference workflow in Python using the NHEFS complete-case dataset.
+
+The goal is to estimate the causal effect of quitting smoking on the probability of substantial weight gain.
+
+## Causal Question
+
+What is the causal effect of quitting smoking on substantial weight gain?
+
+## Treatment
+
+`quit_smoking = 1` if the participant quit smoking between baseline and follow-up.
+
+`quit_smoking = 0` otherwise.
+
+## Outcome
+
+`substantial_weight_gain = 1` if the participant gained at least 5kg between baseline and follow-up.
+
+The 5kg threshold is used to define a clear and interpretable binary outcome rather than modeling small weight fluctuations.
+
+## Methods
+
+The notebook walks through:
+
+- Exploratory data analysis
+- Naive treated vs. control comparison
+- Frequentist and Bayesian proportion tests
+- Propensity score modeling
+- Standardized mean differences and love plots
+- Inverse probability weighting
+- DAG-based causal identification with DoWhy
+- Regression adjustment
+- Propensity score stratification
+- Doubly robust learners with EconML
+- Robustness checks and estimator comparison
+
+## Key Result
+
+Across multiple estimators, quitting smoking is consistently associated with a higher probability of substantial weight gain.
+
+The adjusted estimates generally suggest an increase of roughly 16–18 percentage points, with the doubly robust learners producing similar estimates across different nuisance models.
+
+## Dataset
+
+This notebook uses the NHEFS complete-case dataset, loaded directly in the notebook.
+
+## Tools Used
+
+- Python
+- pandas
+- NumPy
+- scikit-learn
+- statsmodels
+- DoWhy
+- EconML
+- LightGBM
+- XGBoost
+- matplotlib
+- seaborn
+
+## How to Run
+
+Install the required packages and run the notebook:
+
+```bash
+pip install -r requirements.txt
