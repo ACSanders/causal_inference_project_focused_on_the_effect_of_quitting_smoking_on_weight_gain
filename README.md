@@ -25,22 +25,23 @@ The 5kg threshold is used to define a clear and interpretable binary outcome rat
 The notebook walks through:
 
 - Exploratory data analysis
-- Naive treated vs. control comparison
+- Naive treated-versus-control comparisons
 - Frequentist and Bayesian proportion tests
 - Propensity score modeling
-- Standardized mean differences and love plots
+- Covariate-balance assessment using standardized mean differences and love plots
 - Inverse probability weighting
 - DAG-based causal identification with DoWhy
 - Regression adjustment
 - Propensity score stratification
-- Doubly robust learners with EconML
+- Doubly robust estimation with EconML
+- Alternative nuisance models using LightGBM and XGBoost
 - Robustness checks and estimator comparison
 
 ## Key Result
 
-Across multiple estimators, quitting smoking is consistently associated with a higher probability of substantial weight gain.
+Under the stated causal assumptions, the adjusted estimators suggest that quitting smoking increased the probability of gaining at least 5 kg by approximately 16–18 percentage points.
 
-The adjusted estimates generally suggest an increase of roughly 16–18 percentage points, with the doubly robust learners producing similar estimates across different nuisance models.
+The results are consistent across regression adjustment, inverse probability weighting, propensity score stratification, and doubly robust learners using different nuisance models.
 
 ## Dataset
 
